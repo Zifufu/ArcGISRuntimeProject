@@ -1,0 +1,67 @@
+<Window x:Class="AEGISExercise.SymbologyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="符号选择器" Height="380" Width="440"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 符号类型 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,5">
+            <Label Content="符号类型:" Width="80"/>
+            <ComboBox x:Name="cmbType" Width="200" SelectionChanged="OnParamChanged"/>
+        </StackPanel>
+
+        <!-- 颜色 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5">
+            <Label Content="颜色:" Width="80"/>
+            <Rectangle x:Name="rectColor" Width="30" Height="24" Fill="CornflowerBlue"
+                       Stroke="Gray" StrokeThickness="1"/>
+            <Button Content="选择颜色..." Click="OnPickColor" Margin="8,0,0,0" Width="90" Height="24"/>
+        </StackPanel>
+
+        <!-- 线宽 (面/线) -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5" x:Name="pnlWidth">
+            <Label Content="线宽:" Width="80"/>
+            <Slider x:Name="sldWidth" Width="180" Minimum="0.5" Maximum="8" Value="1.5"
+                    TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="OnParamChanged"/>
+            <Label x:Name="lblWidth" Content="1.5" Width="40"/>
+        </StackPanel>
+
+        <!-- 大小 (点) -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,5" x:Name="pnlSize">
+            <Label Content="大小:" Width="80"/>
+            <Slider x:Name="sldSize" Width="180" Minimum="2" Maximum="48" Value="10"
+                    TickFrequency="2" IsSnapToTickEnabled="True" ValueChanged="OnParamChanged"/>
+            <Label x:Name="lblSize" Content="10" Width="40"/>
+        </StackPanel>
+
+        <!-- 填充样式 (面) -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,5" x:Name="pnlFill">
+            <Label Content="填充:" Width="80"/>
+            <ComboBox x:Name="cmbFill" Width="200" SelectionChanged="OnParamChanged">
+                <ComboBoxItem Content="实体填充" Tag="Solid"/>
+                <ComboBoxItem Content="半透明" Tag="SemiTransparent"/>
+                <ComboBoxItem Content="仅边框" Tag="Null"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- 预览 -->
+        <Border Grid.Row="5" Margin="0,10" BorderBrush="Gray" BorderThickness="1" Background="White" Height="70">
+            <Canvas x:Name="canvasPreview" Width="380" Height="68"/>
+        </Border>
+
+        <!-- 按钮 -->
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <Button Content="确定" Width="80" Height="30" Click="OnOK" IsDefault="True" Margin="0,0,10,0"/>
+            <Button Content="取消" Width="80" Height="30" Click="OnCancel" IsCancel="True" Margin="0,0,10,0"/>
+            <Button Content="应用" Width="80" Height="30" Click="OnApply"/>
+        </StackPanel>
+    </Grid>
+</Window>

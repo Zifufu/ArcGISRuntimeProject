@@ -1,0 +1,120 @@
+<Window x:Class="AEGISExercise.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:esri="clr-namespace:Esri.ArcGISRuntime.UI.Controls;assembly=Esri.ArcGISRuntime.WPF"
+        Title="ArcGIS Runtime 地质图系统 — GIS 实习 (SDK for .NET)"
+        Height="850" Width="1400" WindowState="Maximized">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- Menu -->
+            <RowDefinition Height="Auto"/>   <!-- Toolbar -->
+            <RowDefinition Height="*"/>      <!-- Main area -->
+            <RowDefinition Height="Auto"/>   <!-- StatusBar -->
+        </Grid.RowDefinitions>
+
+        <!-- ===== 实习2: 菜单栏 ===== -->
+        <Menu Grid.Row="0">
+            <MenuItem Header="文件(_F)">
+                <MenuItem Header="添加 Shapefile(_S)..." Click="OnAddShapefile"/>
+                <Separator/>
+                <MenuItem Header="导出为图片(_E)..." Click="OnExportImage"/>
+                <Separator/>
+                <MenuItem Header="退出(_X)" Click="OnExit"/>
+            </MenuItem>
+            <MenuItem Header="视图(_V)">
+                <MenuItem Header="全图显示(_F)" Click="OnFullExtent"/>
+                <MenuItem Header="刷新(_R)" Click="OnRefresh"/>
+            </MenuItem>
+            <MenuItem Header="工具(_T)">
+                <MenuItem Header="符号选择器(_Y)..." Click="OnOpenSymbology"/>
+                <MenuItem Header="查看属性表(_A)..." Click="OnOpenAttrTable"/>
+                <Separator/>
+                <MenuItem Header="识别要素(_I)" Click="OnIdentifyTool"/>
+            </MenuItem>
+            <MenuItem Header="帮助(_H)">
+                <MenuItem Header="关于(_A)..." Click="OnAbout"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- ===== 实习2: 工具栏 ===== -->
+        <ToolBar Grid.Row="1">
+            <Button ToolTip="放大" Click="OnZoomIn" Content="🔍+" Width="36"/>
+            <Button ToolTip="缩小" Click="OnZoomOut" Content="🔍-" Width="36"/>
+            <Button ToolTip="漫游" Click="OnPan" Content="✋" Width="36"/>
+            <Button ToolTip="全图" Click="OnFullExtent" Content="🗺" Width="36"/>
+            <Separator/>
+            <Button ToolTip="识别" Click="OnIdentifyTool" Content="ℹ" Width="36"/>
+            <Button ToolTip="测量" Click="OnMeasure" Content="📏" Width="36"/>
+            <Separator/>
+            <Button ToolTip="符号选择器" Click="OnOpenSymbology" Content="🎨" Width="36"/>
+            <Button ToolTip="属性表" Click="OnOpenAttrTable" Content="📋" Width="36"/>
+        </ToolBar>
+
+        <!-- ===== 主区域: 图层树 + 地图 + 鹰眼 ===== -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>  <!-- 图层树 -->
+                <ColumnDefinition Width="*"/>     <!-- 地图区 -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧: 图层树 (替代 AE TOCControl) -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Label Content="📁 图层列表" FontWeight="Bold" Background="#F0F0F0" Padding="8,4"/>
+                <TreeView Grid.Row="1" x:Name="treeViewLayers"
+                          MouseRightButtonDown="OnLayerRightClick"
+                          Background="White" BorderBrush="#CCC"/>
+            </Grid>
+
+            <!-- 右侧: 地图 + 鹰眼 -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="160"/>
+                </Grid.RowDefinitions>
+
+                <!-- 主地图 (实习1) -->
+                <esri:MapView Grid.Row="0" x:Name="mapViewMain"
+                              MouseMove="OnMapMouseMove"
+                              ViewpointChanged="OnViewpointChanged"
+                              GeoViewTapped="OnMapTapped"/>
+
+                <!-- 鹰眼 (实习5) -->
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0" Content="🦅 鹰眼 — 概述图" FontSize="11" Background="#F0F0F0" Padding="8,2"/>
+                    <esri:MapView Grid.Row="1" x:Name="mapViewOverview"
+                                  PreviewMouseDown="OnOverviewMouseDown"
+                                  PreviewMouseMove="OnOverviewMouseMove"
+                                  IsAttributionTextVisible="False"/>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ===== 实习4: 状态栏 ===== -->
+        <StatusBar Grid.Row="3">
+            <StatusBarItem Width="220">
+                <TextBlock x:Name="txtTool" Text="工具: 漫游"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem Width="340">
+                <TextBlock x:Name="txtCoord" Text="坐标: — , —"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem Width="220">
+                <TextBlock x:Name="txtScale" Text="比例尺: 1:—"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="txtStatus" Text="就绪 — 请通过「文件→添加Shapefile」加载数据"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
